@@ -41,7 +41,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-0 backdrop-blur-md sm:items-center sm:p-4 dark:bg-black/75"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -52,18 +52,18 @@ export function Modal({
       }}
     >
       <div
-        className={`w-full ${maxWidthClass} max-h-[92vh] overflow-y-auto rounded-t-2xl border border-slate-200 bg-white shadow-xl sm:rounded-2xl dark:border-slate-800 dark:bg-slate-900`}
+        className={`glass-modal w-full ${maxWidthClass} max-h-[92vh] overflow-y-auto rounded-t-[2rem] shadow-2xl sm:rounded-[2rem]`}
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200/80 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-black/10 bg-white/80 px-6 py-5 backdrop-blur-xl dark:border-white/10 dark:bg-[#101010]/85">
           <div>
             <h2
               id="modal-title"
-              className="text-base font-semibold text-slate-900 dark:text-slate-50"
+              className="font-display text-xl font-semibold text-[#0a0a0a] dark:text-[#ebebeb]"
             >
               {title}
             </h2>
             {description && (
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-black/60 dark:text-white/60">
                 {description}
               </p>
             )}
@@ -72,13 +72,13 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="rounded-full border border-black/10 p-2 text-black/55 transition-colors hover:bg-black/6 hover:text-[#0a0a0a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-white/10 dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-[#ccff00] dark:focus-visible:outline-[#ccff00]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="p-5">{children}</div>
+        <div className="p-6">{children}</div>
       </div>
     </div>
   );

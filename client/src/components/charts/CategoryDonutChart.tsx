@@ -25,22 +25,21 @@ function CustomDonutTooltip({
   const item = payload[0].payload;
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-md dark:border-slate-700 dark:bg-slate-900">
+    <div className="glass-modal rounded-2xl px-3.5 py-2.5 shadow-xl">
       <div className="flex items-center gap-2">
         <span
           className="h-2.5 w-2.5 rounded-full"
           style={{ backgroundColor: CATEGORY_META[item.category].color }}
         />
-        <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+        <span className="font-mono text-[11px] font-semibold tracking-wider text-[#0a0a0a] uppercase dark:text-[#ebebeb]">
           {item.category}
         </span>
       </div>
-      <p className="tabular-nums mt-1 text-sm font-semibold text-slate-900 dark:text-slate-50">
+      <p className="tabular-nums mt-1 text-sm font-bold text-[#0a0a0a] dark:text-[#ccff00]">
         {formatINR(item.total)}
       </p>
-      <p className="tabular-nums text-[11px] text-slate-500 dark:text-slate-400">
-        {item.percentage}% of spending · {item.count}{' '}
-        {item.count === 1 ? 'item' : 'items'}
+      <p className="font-mono text-[10px] text-black/60 dark:text-white/60">
+        {item.percentage}% share · {item.count} {item.count === 1 ? 'item' : 'items'}
       </p>
     </div>
   );
@@ -64,8 +63,8 @@ export function CategoryDonutChart({
   }
 
   return (
-    <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
-      <div className="relative h-56 w-full sm:col-span-5">
+    <div className="flex flex-col gap-5">
+      <div className="relative mx-auto h-52 w-full max-w-[260px]">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
@@ -74,9 +73,9 @@ export function CategoryDonutChart({
               nameKey="category"
               cx="50%"
               cy="50%"
-              innerRadius="62%"
-              outerRadius="88%"
-              paddingAngle={activeSlices.length > 1 ? 2 : 0}
+              innerRadius="65%"
+              outerRadius="90%"
+              paddingAngle={activeSlices.length > 1 ? 3 : 0}
               stroke="none"
             >
               {activeSlices.map((entry) => (
@@ -91,22 +90,22 @@ export function CategoryDonutChart({
         </ResponsiveContainer>
 
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="text-[11px] font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
+          <span className="font-tech text-[10px] font-medium text-black/60 dark:text-white/60">
             Total
           </span>
-          <span className="tabular-nums mt-0.5 text-base font-semibold text-slate-900 dark:text-slate-50">
+          <span className="font-display tabular-nums mt-0.5 text-lg font-bold text-[#0a0a0a] dark:text-[#ebebeb]">
             {formatCompactINR(totalSpent)}
           </span>
         </div>
       </div>
 
-      <div className="space-y-2.5 sm:col-span-7">
+      <div className="space-y-1.5">
         {data.map((item) => {
           const meta = CATEGORY_META[item.category];
           return (
             <div
               key={item.category}
-              className="flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50"
+              className="flex items-center justify-between gap-3 rounded-2xl border border-transparent px-3 py-2 text-sm transition-colors hover:border-black/8 hover:bg-black/[0.03] dark:hover:border-white/10 dark:hover:bg-white/[0.04]"
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <span
@@ -114,19 +113,19 @@ export function CategoryDonutChart({
                   style={{ backgroundColor: meta.color }}
                   aria-hidden="true"
                 />
-                <span className="truncate font-medium text-slate-800 dark:text-slate-200">
+                <span className="truncate font-medium text-[#0a0a0a] dark:text-[#ebebeb]">
                   {item.category}
                 </span>
-                <span className="tabular-nums text-xs text-slate-400 dark:text-slate-500">
+                <span className="font-mono tabular-nums text-[11px] text-black/50 dark:text-white/50">
                   ({item.count})
                 </span>
               </div>
 
               <div className="flex shrink-0 items-center gap-3">
-                <span className="tabular-nums w-12 text-right text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="font-mono tabular-nums w-12 text-right text-[11px] font-medium text-black/60 dark:text-white/60">
                   {item.percentage.toFixed(1)}%
                 </span>
-                <span className="tabular-nums min-w-22 text-right font-semibold text-slate-900 dark:text-slate-100">
+                <span className="tabular-nums min-w-22 text-right text-sm font-semibold text-[#0a0a0a] dark:text-[#ebebeb]">
                   {formatINR(item.total)}
                 </span>
               </div>

@@ -52,8 +52,8 @@ export function TransactionsPage({
 
       {/* Result Summary & Export Action Bar */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
-          <span className="tabular-nums font-semibold text-slate-900 dark:text-slate-100">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-black/60 dark:text-white/60">
+          <span className="tabular-nums font-semibold text-[#0a0a0a] dark:text-[#ebebeb]">
             {expenses.length} {expenses.length === 1 ? 'transaction' : 'transactions'}
           </span>
           {expenses.length > 0 && (
@@ -61,7 +61,7 @@ export function TransactionsPage({
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">
                 Filtered total:{' '}
-                <strong className="font-semibold text-slate-900 dark:text-slate-100">
+                <strong className="font-semibold text-emerald-800 dark:text-[#ccff00]">
                   {formatINR(filteredTotal)}
                 </strong>
               </span>
@@ -79,7 +79,7 @@ export function TransactionsPage({
                 ? 'Export currently filtered transactions to CSV'
                 : 'Export all transactions to CSV'
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="glass-nav inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-[#0a0a0a] transition-colors hover:border-black/25 disabled:cursor-not-allowed disabled:opacity-35 dark:text-[#ebebeb] dark:hover:border-[#ccff00]/40"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
@@ -90,9 +90,9 @@ export function TransactionsPage({
           <button
             type="button"
             onClick={onOpenAdd}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-700 sm:hidden"
+            className="neon-pulse-btn inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:hidden"
           >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <Plus className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
             <span>Add</span>
           </button>
         </div>
@@ -101,21 +101,21 @@ export function TransactionsPage({
       {error && (
         <div
           role="alert"
-          className="flex flex-col items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50/70 p-4 sm:flex-row sm:items-center dark:border-rose-900/60 dark:bg-rose-950/30"
+          className="flex flex-col items-start justify-between gap-3 rounded-[1.5rem] border border-rose-500/35 bg-rose-500/10 p-4 backdrop-blur-2xl sm:flex-row sm:items-center"
         >
           <div className="flex items-start gap-2.5">
             <AlertCircle
               className="mt-0.5 h-4.5 w-4.5 shrink-0 text-rose-600 dark:text-rose-400"
               aria-hidden="true"
             />
-            <p className="text-xs font-medium text-rose-800 dark:text-rose-300">
+            <p className="text-xs font-medium text-rose-800 dark:text-rose-200">
               {error}
             </p>
           </div>
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-rose-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Retry</span>

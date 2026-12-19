@@ -16,17 +16,17 @@ export function EmptyState({
   secondaryAction,
 }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 px-6 py-10 text-center dark:border-slate-800">
+    <div className="flex flex-col items-center justify-center rounded-[1.5rem] border border-dashed border-black/15 bg-black/[0.015] px-6 py-10 text-center dark:border-white/15 dark:bg-white/[0.015]">
       <div
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+        className="flex h-12 w-12 items-center justify-center rounded-2xl border border-black/10 bg-white/70 text-black/60 dark:border-white/10 dark:bg-white/[0.05] dark:text-[#ccff00]"
         aria-hidden="true"
       >
         {icon}
       </div>
-      <h3 className="mt-3 text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <h3 className="mt-3.5 text-sm font-semibold text-[#0a0a0a] dark:text-[#ebebeb]">
         {title}
       </h3>
-      <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+      <p className="mt-1 max-w-sm text-xs leading-relaxed text-black/60 dark:text-white/60">
         {description}
       </p>
       {(action || secondaryAction) && (

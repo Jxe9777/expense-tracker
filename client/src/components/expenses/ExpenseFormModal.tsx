@@ -148,9 +148,9 @@ export function ExpenseFormModal({
         {serverError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300"
+            className="flex items-start gap-2.5 rounded-2xl border border-rose-500/35 bg-rose-500/12 px-4 py-3 text-xs font-medium text-rose-800 dark:text-rose-200"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" aria-hidden="true" />
             <span>{serverError}</span>
           </div>
         )}
@@ -158,9 +158,9 @@ export function ExpenseFormModal({
         <div>
           <label
             htmlFor="expense-title"
-            className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+            className="font-tech block text-[10px] font-medium text-black/65 dark:text-white/65"
           >
-            Title <span className="text-rose-600">*</span>
+            Title <span className="text-rose-500">*</span>
           </label>
           <input
             id="expense-title"
@@ -176,16 +176,14 @@ export function ExpenseFormModal({
             maxLength={120}
             aria-invalid={Boolean(fieldErrors.title)}
             aria-describedby={fieldErrors.title ? 'expense-title-error' : undefined}
-            className={`mt-1.5 block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 dark:bg-slate-950 dark:text-slate-100 ${
-              fieldErrors.title
-                ? 'border-rose-400 focus:ring-rose-500/20'
-                : 'border-slate-200 focus:border-teal-600 focus:ring-teal-600/20 dark:border-slate-700'
+            className={`glass-input mt-2 block w-full rounded-xl px-3.5 py-2.5 text-sm text-[#0a0a0a] placeholder:text-black/40 dark:text-[#ebebeb] dark:placeholder:text-white/35 ${
+              fieldErrors.title ? '!border-rose-500' : ''
             }`}
           />
           {fieldErrors.title && (
             <p
               id="expense-title-error"
-              className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400"
+              className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
             >
               {fieldErrors.title}
             </p>
@@ -196,13 +194,13 @@ export function ExpenseFormModal({
           <div>
             <label
               htmlFor="expense-amount"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+              className="font-tech block text-[10px] font-medium text-black/65 dark:text-white/65"
             >
-              Amount (INR) <span className="text-rose-600">*</span>
+              Amount (INR) <span className="text-rose-500">*</span>
             </label>
-            <div className="relative mt-1.5">
+            <div className="relative mt-2">
               <span
-                className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-sm font-medium text-slate-500 dark:text-slate-400"
+                className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 font-mono text-sm font-semibold text-black/55 dark:text-white/55"
                 aria-hidden="true"
               >
                 ₹
@@ -225,17 +223,15 @@ export function ExpenseFormModal({
                 aria-describedby={
                   fieldErrors.amount ? 'expense-amount-error' : undefined
                 }
-                className={`tabular-nums block w-full rounded-lg border bg-white py-2 pr-3 pl-7 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 dark:bg-slate-950 dark:text-slate-100 ${
-                  fieldErrors.amount
-                    ? 'border-rose-400 focus:ring-rose-500/20'
-                    : 'border-slate-200 focus:border-teal-600 focus:ring-teal-600/20 dark:border-slate-700'
+                className={`glass-input tabular-nums block w-full rounded-xl py-2.5 pr-3.5 pl-8 font-mono text-sm text-[#0a0a0a] placeholder:text-black/40 dark:text-[#ebebeb] dark:placeholder:text-white/35 ${
+                  fieldErrors.amount ? '!border-rose-500' : ''
                 }`}
               />
             </div>
             {fieldErrors.amount && (
               <p
                 id="expense-amount-error"
-                className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400"
+                className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
               >
                 {fieldErrors.amount}
               </p>
@@ -245,9 +241,9 @@ export function ExpenseFormModal({
           <div>
             <label
               htmlFor="expense-category"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+              className="font-tech block text-[10px] font-medium text-black/65 dark:text-white/65"
             >
-              Category <span className="text-rose-600">*</span>
+              Category <span className="text-rose-500">*</span>
             </label>
             <select
               id="expense-category"
@@ -262,10 +258,8 @@ export function ExpenseFormModal({
               aria-describedby={
                 fieldErrors.category ? 'expense-category-error' : undefined
               }
-              className={`mt-1.5 block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 dark:bg-slate-950 dark:text-slate-100 ${
-                fieldErrors.category
-                  ? 'border-rose-400 focus:ring-rose-500/20'
-                  : 'border-slate-200 focus:border-teal-600 focus:ring-teal-600/20 dark:border-slate-700'
+              className={`glass-input mt-2 block w-full rounded-xl px-3.5 py-2.5 text-sm text-[#0a0a0a] dark:text-[#ebebeb] ${
+                fieldErrors.category ? '!border-rose-500' : ''
               }`}
             >
               {EXPENSE_CATEGORIES.map((cat) => (
@@ -277,7 +271,7 @@ export function ExpenseFormModal({
             {fieldErrors.category && (
               <p
                 id="expense-category-error"
-                className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400"
+                className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
               >
                 {fieldErrors.category}
               </p>
@@ -288,9 +282,9 @@ export function ExpenseFormModal({
         <div>
           <label
             htmlFor="expense-date"
-            className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+            className="font-tech block text-[10px] font-medium text-black/65 dark:text-white/65"
           >
-            Expense Date <span className="text-rose-600">*</span>
+            Expense Date <span className="text-rose-500">*</span>
           </label>
           <input
             id="expense-date"
@@ -304,35 +298,33 @@ export function ExpenseFormModal({
             }}
             aria-invalid={Boolean(fieldErrors.date)}
             aria-describedby={fieldErrors.date ? 'expense-date-error' : undefined}
-            className={`mt-1.5 block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 dark:bg-slate-950 dark:text-slate-100 ${
-              fieldErrors.date
-                ? 'border-rose-400 focus:ring-rose-500/20'
-                : 'border-slate-200 focus:border-teal-600 focus:ring-teal-600/20 dark:border-slate-700'
+            className={`glass-input mt-2 block w-full rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#0a0a0a] dark:text-[#ebebeb] ${
+              fieldErrors.date ? '!border-rose-500' : ''
             }`}
           />
           {fieldErrors.date && (
             <p
               id="expense-date-error"
-              className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400"
+              className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
             >
               {fieldErrors.date}
             </p>
           )}
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-slate-200/80 pt-4 sm:flex-row sm:justify-end dark:border-slate-800">
+        <div className="flex flex-col-reverse gap-2.5 border-t border-black/10 pt-5 sm:flex-row sm:justify-end dark:border-white/10">
           <button
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="glass-nav inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium text-[#0a0a0a] transition-colors hover:border-black/25 disabled:opacity-40 dark:text-[#ebebeb] dark:hover:border-white/25"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:opacity-60"
+            className="neon-pulse-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm disabled:opacity-60"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             <span>

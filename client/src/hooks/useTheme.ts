@@ -14,7 +14,7 @@ export function useTheme() {
     } catch {
       // Ignore storage errors
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {

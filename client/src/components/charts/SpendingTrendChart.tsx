@@ -32,14 +32,14 @@ function CustomTrendTooltip({
   const point = payload[0].payload;
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-md dark:border-slate-700 dark:bg-slate-900">
-      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-        {point.date} ({point.label})
+    <div className="glass-modal rounded-2xl px-3.5 py-2.5 shadow-xl">
+      <p className="font-mono text-[10px] tracking-[0.12em] text-black/60 uppercase dark:text-white/60">
+        {point.date} · {point.label}
       </p>
-      <p className="tabular-nums mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-50">
+      <p className="tabular-nums mt-1 text-sm font-bold text-[#0a0a0a] dark:text-[#ccff00]">
         {formatINR(point.total)}
       </p>
-      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+      <p className="font-mono text-[10px] text-black/60 dark:text-white/60">
         {point.count} {point.count === 1 ? 'transaction' : 'transactions'}
       </p>
     </div>
@@ -63,41 +63,56 @@ export function SpendingTrendChart({
   return (
     <div className="h-72 w-full min-w-0">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+        <AreaChart data={data} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="spendwiseTrendFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#0D9488" stopOpacity={0.24} />
-              <stop offset="95%" stopColor="#0D9488" stopOpacity={0.01} />
+              <stop offset="5%" stopColor="var(--sw-chart-line)" stopOpacity={0.28} />
+              <stop offset="95%" stopColor="var(--sw-chart-line)" stopOpacity={0.01} />
             </linearGradient>
           </defs>
           <CartesianGrid
-            strokeDasharray="3 3"
+            strokeDasharray="3 5"
             vertical={false}
-            stroke="currentColor"
-            className="text-slate-200 dark:text-slate-800"
+            stroke="var(--sw-chart-grid)"
           />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 11, fill: '#64748B' }}
+            tick={{
+              fontSize: 10,
+              fill: 'var(--sw-chart-tick)',
+              fontFamily: 'JetBrains Mono, monospace',
+            }}
             tickLine={false}
             axisLine={false}
             minTickGap={24}
           />
           <YAxis
             tickFormatter={formatCompactINR}
-            tick={{ fontSize: 11, fill: '#64748B' }}
+            tick={{
+              fontSize: 10,
+              fill: 'var(--sw-chart-tick)',
+              fontFamily: 'JetBrains Mono, monospace',
+            }}
             tickLine={false}
             axisLine={false}
-            width={56}
+            width={58}
           />
-          <Tooltip content={<CustomTrendTooltip />} />
+          <Tooltip
+            content={<CustomTrendTooltip />}
+            cursor={{ stroke: 'var(--sw-chart-grid)', strokeWidth: 1 }}
+          />
           <Area
             type="monotone"
             dataKey="total"
-            stroke="#0D9488"
-            strokeWidth={2}
+            stroke="var(--sw-chart-line)"
+            strokeWidth={2.25}
             fill="url(#spendwiseTrendFill)"
-            activeDot={{ r: 5, strokeWidth: 2, stroke: '#FFFFFF', fill: '#0D9488' }}
+            activeDot={{
+              r: 5,
+              strokeWidth: 2,
+              stroke: '#0c0c0c',
+              fill: 'var(--sw-chart-line)',
+            }}
           />
         </AreaChart>
       </ResponsiveContainer>

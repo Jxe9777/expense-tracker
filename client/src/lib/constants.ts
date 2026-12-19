@@ -13,38 +13,38 @@ export interface CategoryMeta {
 export const CATEGORY_META: Record<ExpenseCategory, CategoryMeta> = {
   Food: {
     label: 'Food',
-    color: '#D97706',
+    color: 'var(--sw-cat-food)',
     badgeClass:
-      'bg-amber-50 text-amber-800 ring-amber-200/80 dark:bg-amber-950/60 dark:text-amber-300 dark:ring-amber-800/60',
-    dotClass: 'bg-amber-500',
+      'bg-lime-100/90 text-lime-900 ring-lime-700/20 dark:bg-[#ccff00]/12 dark:text-[#ccff00] dark:ring-[#ccff00]/30',
+    dotClass: 'bg-lime-600 dark:bg-[#ccff00]',
   },
   Travel: {
     label: 'Travel',
-    color: '#2563EB',
+    color: 'var(--sw-cat-travel)',
     badgeClass:
-      'bg-blue-50 text-blue-800 ring-blue-200/80 dark:bg-blue-950/60 dark:text-blue-300 dark:ring-blue-800/60',
-    dotClass: 'bg-blue-600',
+      'bg-emerald-100/90 text-emerald-900 ring-emerald-700/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/30',
+    dotClass: 'bg-emerald-600 dark:bg-emerald-400',
   },
   Bills: {
     label: 'Bills',
-    color: '#E11D48',
+    color: 'var(--sw-cat-bills)',
     badgeClass:
-      'bg-rose-50 text-rose-800 ring-rose-200/80 dark:bg-rose-950/60 dark:text-rose-300 dark:ring-rose-800/60',
-    dotClass: 'bg-rose-600',
+      'bg-rose-100/90 text-rose-900 ring-rose-700/20 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/30',
+    dotClass: 'bg-rose-600 dark:bg-rose-400',
   },
   Shopping: {
     label: 'Shopping',
-    color: '#7C3AED',
+    color: 'var(--sw-cat-shopping)',
     badgeClass:
-      'bg-violet-50 text-violet-800 ring-violet-200/80 dark:bg-violet-950/60 dark:text-violet-300 dark:ring-violet-800/60',
-    dotClass: 'bg-violet-600',
+      'bg-sky-100/90 text-sky-900 ring-sky-700/20 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-sky-400/30',
+    dotClass: 'bg-sky-600 dark:bg-sky-400',
   },
   Other: {
     label: 'Other',
-    color: '#475569',
+    color: 'var(--sw-cat-other)',
     badgeClass:
-      'bg-slate-100 text-slate-700 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700',
-    dotClass: 'bg-slate-500',
+      'bg-purple-100/90 text-purple-900 ring-purple-700/20 dark:bg-purple-400/15 dark:text-purple-300 dark:ring-purple-400/30',
+    dotClass: 'bg-purple-600 dark:bg-purple-400',
   },
 };
 
